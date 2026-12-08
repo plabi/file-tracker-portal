@@ -1,0 +1,174 @@
+/* ---------- GENERAL ---------- */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+/* ---------- TOP BUTTONS ---------- */
+.top-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    animation: fadeIn 0.6s ease-in;
+}
+
+th {
+    background: #34495e;
+    color: white;
+    padding: 12px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background-color: #f1f7ff;
+    transition: 0.3s;
+}
+
+/* ---------- STATUS BADGES ---------- */
+.status-open {
+    background: #2ecc71;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-intransit {
+    background: #f1c40f;
+    color: black;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-closed {
+    background: #e74c3c;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+    color: white;
+    margin: 2px;
+    display: inline-block;
+    transition: 0.2s ease;
+}
+
+/* Button Colors */
+.btn-add {
+    background: #16a085;
+}
+
+.btn-history {
+    background: #7f8c8d;
+}
+
+.btn-move {
+    background: #2980b9;
+}
+
+.btn-close {
+    background: #c0392b;
+}
+
+/* Hover Effect */
+.btn:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- FORM CARD ---------- */
+.card {
+    background: white;
+    padding: 25px;
+    max-width: 450px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+form label {
+    font-weight: 600;
+    margin-top: 12px;
+    display: block;
+    color: #34495e;
+}
+
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+form textarea {
+    min-height: 80px;
+    resize: none;
+}
+
+/* ---------- FORM BUTTON ---------- */
+form button {
+    width: 100%;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* ---------- ANIMATION ---------- */
+.fade-in {
+    animation: fadeIn 0.6s ease-in;
+}
