@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Tracking Portal – Files</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📁 File Tracking Portal – Files List</h2>
+
+    <div class="top-actions">
+        <a href="/add-file" class="btn btn-add">➕ Add New File</a>
+        <a href="/move-file" class="btn btn-move">🚚 Move File</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>File Number</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for file in files %}
+            <tr>
+                <td>{{ file.file_number }}</td>
+                <td>{{ file.subject }}</td>
+
+                <td>
+                    {% if file.current_status == "OPEN" %}
+                        <span class="badge badge-open">OPEN</span>
+                    {% elif file.current_status == "INTRANSIT" %}
+                        <span class="badge badge-transit">IN TRANSIT</span>
+                    {% else %}
+                        <span class="badge badge-closed">CLOSED</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/file-history/{{ file.file_id }}" class="btn btn-history">
+                        📜 History
+                    </a>
+
+                    {% if file.current_status != "CLOSED" %}
+                        <a href="/move-file?file_id={{ file.file_id }}" class="btn btn-move">
+                            🔄 Move
+                        </a>
+
+                        <a href="/close-file/{{ file.file_id }}"
+                           class="btn btn-close"
+                           onclick="return confirm('Are you sure you want to close this file?')">
+                           ❌ Close
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

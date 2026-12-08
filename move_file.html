@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Move File</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h2>📂 Move File</h2>
+
+    <form method="POST" class="card fade-in">
+
+        <label>File</label>
+        <select name="file_id" required>
+            <option value="">-- Select File --</option>
+            {% for file in files %}
+            <option value="{{ file.file_id }}">
+                {{ file.file_number }} - {{ file.subject }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>From Department</label>
+        <select name="from_department" required>
+            <option value="">-- Select Department --</option>
+            <option>Accounts</option>
+            <option>HR</option>
+            <option>IT</option>
+            <option>Admin</option>
+            <option>Finance</option>
+        </select>
+
+        <label>To Department</label>
+        <select name="to_department" required>
+            <option value="">-- Select Department --</option>
+            <option>Accounts</option>
+            <option>HR</option>
+            <option>IT</option>
+            <option>Admin</option>
+            <option>Finance</option>
+        </select>
+
+        <label>Remarks</label>
+        <textarea name="remarks" placeholder="Enter remarks..." required></textarea>
+
+        <button type="submit" class="btn btn-move">🚚 Move File</button>
+    </form>
+
+    <div style="text-align:center; margin-top:12px;">
+        <a href="/files" class="btn btn-history">⬅ Back to Files</a>
+    </div>
+
+</div>
+</body>
+</html>

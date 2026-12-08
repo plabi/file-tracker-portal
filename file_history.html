@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File History</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 90%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>File Movement History</h2>
+
+<table>
+    <tr>
+        <th>File Number</th>
+        <th>Subject</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Remarks</th>
+        <th>Moved On</th>
+    </tr>
+
+    {% for row in history %}
+    <tr>
+        <td>{{ row.file_number }}</td>
+        <td>{{ row.subject }}</td>
+        <td>{{ row.from_department }}</td>
+        <td>{{ row.to_department }}</td>
+        <td>{{ row.remarks }}</td>
+        <td>{{ row.moved_on }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

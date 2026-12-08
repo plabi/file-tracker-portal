@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Movement History</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>File Movement History</h2>
+
+{% if file %}
+<p>
+    <b>File Number:</b> {{ file.file_number }} <br>
+    <b>Subject:</b> {{ file.subject }}
+</p>
+{% endif %}
+
+{% if movements %}
+<table>
+    <tr>
+        <th>From Department</th>
+        <th>To Department</th>
+        <th>Date</th>
+        <th>Remarks</th>
+    </tr>
+
+    {% for m in movements %}
+    <tr>
+        <td>{{ m.from_department }}</td>
+        <td>{{ m.to_department }}</td>
+        <td>{{ m.moved_on }}</td>
+        <td>{{ m.remarks }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p><i>No movement history found for this file.</i></p>
+{% endif %}
+
+<br>
+<a href="/files">⬅ Back to Files</a>
+
+</body>
+</html>
